@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">Client Dashboard</h2>
+<div class="grid">
+<div class="card"><div class="card-title">Active Campaigns</div><div class="card-value">{{ active_campaigns }}</div></div>
+<div class="card"><div class="card-title">Groups Assigned</div><div class="card-value">{{ groups_assigned }}</div></div>
+<div class="card"><div class="card-title">Posts Logged This Week</div><div class="card-value">{{ posts_week }}</div></div>
+</div>
+<h3 class="heading">Today’s Plan</h3>
+<table class="table">
+<thead><tr><th>Campaign</th><th>Group</th><th>Caption</th><th>Action</th></tr></thead>
+<tbody>
+{% for s in suggestions %}
+<tr>
+<td>{{ s.campaign_name }}</td>
+<td>{{ s.group_name }}</td>
+<td>{{ s.caption }}</td>
+<td>
+<form method="post" action="/client/postlog/create">
+<input type="hidden" name="campaign_id" value="{{ s.campaign_id }}" />
+<input type="hidden" name="group_id" value="{{ s.group_id }}" />
+<input type="hidden" name="date_posted" value="{{ today_str }}" />
+<input type="hidden" name="caption_used" value="{{ s.caption }}" />
+<input type="hidden" name="status" value="done" />
+<button class="btn btn-primary" type="submit">Mark as posted</button>
+<a class="btn btn-secondary" href="{{ s.group_url }}" target="_blank">Open Group</a>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<h3 class="heading">New Post Log</h3>
+<form method="post" action="/client/postlog/create" class="card">
+<div class="grid two">
+<div>
+<label>Campaign</label>
+<select name="campaign_id" required>
+{% for c in client.campaigns %}
+<option value="{{ c.id }}">{{ c.name }}</option>
+{% endfor %}
+</select>
+</div>
+<div>
+<label>Group</label>
+<select name="group_id" required>
+{% for c in client.campaigns %}
+{% for l in c.groups %}
+<option value="{{ l.group.id }}">{{ l.group.name }}</option>
+{% endfor %}
+{% endfor %}
+</select>
+</div>
+<div><label>Date Posted</label><input type="date" name="date_posted" value="{{ today_str }}" /></div>
+<div class="full"><label>Caption Used</label><textarea name="caption_used"></textarea></div>
+<div><label>Proof Link</label><input name="proof_link" /></div>
+<div class="full"><label>Notes</label><textarea name="notes"></textarea></div>
+<div>
+<label>Status</label>
+<select name="status" required>
+<option value="done" selected>done</option>
+<option value="skipped">skipped</option>
+</select>
+</div>
+</div>
+<button class="btn btn-primary" type="submit">Create Post Log</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">Groups</h2>
+<form method="post" action="/admin/groups/create" class="card">
+<div class="grid two">
+<div><label>Name</label><input name="name" required /></div>
+<div><label>URL</label><input name="url" required /></div>
+<div><label>Niche</label><input name="niche" /></div>
+<div><label>Active</label><input type="checkbox" name="active" checked /></div>
+</div>
+<button class="btn btn-primary" type="submit">Add Group</button>
+</form>
+<table class="table">
+<thead><tr><th>Name</th><th>URL</th><th>Niche</th><th>Active</th><th>Actions</th></tr></thead>
+<tbody>
+{% for g in items %}
+<tr>
+<td>{{ g.name }}</td>
+<td><a href="{{ g.url }}" target="_blank">Link</a></td>
+<td>{{ g.niche }}</td>
+<td>{{ 'Yes' if g.active else 'No' }}</td>
+<td>
+<form method="post" action="/admin/groups/{{ g.id }}/toggle"><button class="btn btn-secondary" type="submit">Toggle</button></form>
+<form method="post" action="/admin/groups/{{ g.id }}/delete"><button class="btn btn-danger" type="submit">Delete</button></form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

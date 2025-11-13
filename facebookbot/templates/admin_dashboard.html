@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">Admin Dashboard</h2>
+<div class="grid">
+<div class="card"><div class="card-title">Total Clients</div><div class="card-value">{{ total_clients }}</div></div>
+<div class="card"><div class="card-title">Active Campaigns</div><div class="card-value">{{ active_campaigns }}</div></div>
+<div class="card"><div class="card-title">Posts Logged This Week</div><div class="card-value">{{ posts_week }}</div></div>
+<div class="card"><div class="card-title">Active Groups</div><div class="card-value">{{ active_groups }}</div></div>
+</div>
+<div class="tabs">
+<a href="/admin/clients" class="tab">Clients</a>
+<a href="/admin/groups" class="tab">Groups</a>
+<a href="/admin/campaigns" class="tab">Campaigns</a>
+<a href="/admin/templates" class="tab">Post Templates</a>
+<a href="/admin/postlogs" class="tab">Post Logs</a>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">Post Templates</h2>
+<form method="post" action="/admin/templates/create" class="card">
+<div class="grid two">
+<div>
+<label>Client</label>
+<select name="client_id" required>
+{% for c in clients %}
+<option value="{{ c.id }}">{{ c.business_name }}</option>
+{% endfor %}
+</select>
+</div>
+<div><label>Title</label><input name="title" required /></div>
+<div class="full"><label>Caption</label><textarea name="caption_text" required></textarea></div>
+<div><label>Image URL</label><input name="image_url" /></div>
+<div><label>Tags</label><input name="tags" /></div>
+</div>
+<button class="btn btn-primary" type="submit">Add Template</button>
+</form>
+<table class="table">
+<thead><tr><th>Client</th><th>Title</th><th>Tags</th><th>Actions</th></tr></thead>
+<tbody>
+{% for t in items %}
+<tr>
+<td>{{ t.client.business_name }}</td>
+<td>{{ t.title }}</td>
+<td>{{ t.tags }}</td>
+<td>
+<form method="post" action="/admin/templates/{{ t.id }}/delete"><button class="btn btn-danger" type="submit">Delete</button></form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

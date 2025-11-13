@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="heading">Campaigns</h2>
+<form method="post" action="/admin/campaigns/create" class="card">
+<div class="grid two">
+<div>
+<label>Client</label>
+<select name="client_id" required>
+{% for c in clients %}
+<option value="{{ c.id }}">{{ c.business_name }}</option>
+{% endfor %}
+</select>
+</div>
+<div><label>Name</label><input name="name" required /></div>
+<div class="full"><label>Description</label><textarea name="description"></textarea></div>
+<div><label>Start Date</label><input type="date" name="start_date" /></div>
+<div><label>End Date</label><input type="date" name="end_date" /></div>
+<div>
+<label>Status</label>
+<select name="status" required>
+<option value="planned">planned</option>
+<option value="active" selected>active</option>
+<option value="paused">paused</option>
+<option value="completed">completed</option>
+</select>
+</div>
+</div>
+<button class="btn btn-primary" type="submit">Create Campaign</button>
+</form>
+<h3 class="heading">Assign Groups</h3>
+<table class="table">
+<thead><tr><th>Campaign</th><th>Client</th><th>Groups</th><th>Actions</th></tr></thead>
+<tbody>
+{% for c in items %}
+<tr>
+<td>{{ c.name }}</td>
+<td>{{ c.client.business_name }}</td>
+<td>
+<form method="post" action="/admin/campaigns/{{ c.id }}/assign_groups">
+<select name="group_ids" multiple size="4">
+{% for g in groups %}
+<option value="{{ g.id }}" {% for l in links %}{% if l.campaign_id==c.id and l.group_id==g.id %}selected{% endif %}{% endfor %}>{{ g.name }}</option>
+{% endfor %}
+</select>
+<button class="btn btn-secondary" type="submit">Save</button>
+</form>
+</td>
+<td>
+<form method="post" action="/admin/campaigns/{{ c.id }}/delete"><button class="btn btn-danger" type="submit">Delete</button></form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}
